@@ -1,0 +1,9 @@
+
+Options -Indexes
+
+<FilesMatch "(^\.|^Dockerfile$|^compose\.yml$|^composer\.(json|lock)$|^phpunit\.xml$|^README\.md$|\.sql$|\.log$)">
+    Require all denied
+</FilesMatch>
+
+RewriteEngine On
+RewriteRule ^(database|tests|vendor|\.git|\.github)(/|$) - [F,L,NC]

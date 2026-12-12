@@ -23,7 +23,10 @@ COPY . .
 RUN composer install --no-interaction --prefer-dist
 
 # Enable Apache rewrite
-RUN a2enmod rewrite
+RUN a2enmod rewrite \
+    && printf '<Directory /var/www/html>\nAllowOverride All\n</Directory>\n' \
+    > /etc/apache2/conf-available/credentia.conf \
+    && a2enconf credentia
 
 # Configure upload directory
 RUN mkdir -p uploads/profiles \
