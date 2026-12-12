@@ -1,0 +1,93 @@
+
+name: Credentia CI Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Build and Test Credentia
+    runs-on: ubuntu-latest
+
+    env:
+      DOCKER_DB_PASSWORD: ci_test_password
+      DOCKER_ROOT_PASSWORD: ci_root_password
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Validate Docker Compose
+        run: docker compose config --quiet
+
+      - name: Build Docker image
+        run: docker compose build
+
+      - name: Start Docker containers
+        run: docker compose up -d --wait
+
+      - name: Verify API health
+        run: |
+          curl --fail \
+            --retry 10 \
+            --retry-delay 5 \
+            http://127.0.0.1:8080/api/health.php
+
+      - name: Run unit tests
+        run: |
+          docker compose exec -T app \
+            vendor/bin/phpunit \
+            --testsuite "Unit Tests"
+
+      - name: Run integration tests
+        run: |
+          docker compose exec -T \
+            -e API_BASE_URL=http://127.0.0.1 \
+            app vendor/bin/phpunit \
+            --testsuite "Integration Tests"
+
+      - name: Generate test report
+        run: |
+          docker compose exec -T \
+            -e API_BASE_URL=http://127.0.0.1 \
+            app vendor/bin/phpunit \
+            --log-junit /tmp/test-results.xml
+
+          docker compose cp \
+            app:/tmp/test-results.xml \
+            ./test-results.xml
+
+      - name: Export Docker image
+        run: |
+          IMAGE_ID=$(docker compose images -q app)
+          docker tag "$IMAGE_ID" credentia:ci
+          docker save credentia:ci | gzip > credentia-image.tar.gz
+
+      - name: Upload test report
+        uses: actions/upload-artifact@v4
+        with:
+          name: credentia-test-results
+          path: test-results.xml
+          retention-days: 7
+
+      - name: Upload Docker artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: credentia-docker-image
+          path: credentia-image.tar.gz
+          retention-days: 7
+
+      - name: Show logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+
+      - name: Stop containers
+        if: always()
+        run: docker compose down

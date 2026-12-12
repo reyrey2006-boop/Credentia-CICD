@@ -1,0 +1,28 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# PHP dependencies
+/vendor/
+
+# Testing cache
+.phpunit.cache/
+.phpunit.result.cache
+
+# User uploads
+/uploads/
+
+# Database backups
+*.sql
+!database/schema.sql
+
+# Logs and temporary files
+*.log
+*.zip
+health-response.txt
+
+# Operating system files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,8 @@
+{
+    "require-dev": {
+        "phpunit/phpunit": "^13.5"
+    },
+    "require": {
+        "vlucas/phpdotenv": "^5.8"
+    }
+}

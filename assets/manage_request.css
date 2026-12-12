@@ -1,0 +1,235 @@
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #c49af4;
+    text-decoration: none;
+    margin: 20px 0;
+    font-size: 14px;
+}
+
+.back-link:hover {
+    color: white;
+}
+
+.manage-heading {
+    padding: 32px;
+    background: linear-gradient(135deg, #27143e, #17111f);
+    border: 1px solid #49315e;
+    border-radius: 24px;
+    margin-bottom: 24px;
+}
+
+.manage-heading h1 {
+    font-size: 36px;
+    margin: 15px 0;
+    color: #f5edff;
+}
+
+.manage-heading p {
+    color: #b8a5c9;
+    line-height: 1.7;
+}
+
+.manage-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.manage-card {
+    background: #191321;
+    border: 1px solid #352b40;
+    border-radius: 22px;
+    padding: 28px;
+    min-width: 0;
+}
+
+.manage-card h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 21px;
+    margin-bottom: 24px;
+    color: #f4edff;
+}
+
+.manage-card h2 svg {
+    color: #bd86f5;
+    width: 23px;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.detail-grid > div {
+    border-bottom: 1px solid #352b40;
+    padding-bottom: 16px;
+    overflow-wrap: anywhere;
+}
+
+.manage-card small {
+    display: block;
+    color: #ad98bf;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.manage-card strong {
+    display: block;
+    color: #f5edff;
+    font-size: 14px;
+}
+
+.comments-box {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 12px;
+    background: #120e19;
+    overflow-wrap: anywhere;
+}
+
+.comments-box p {
+    color: #e5d7f0;
+    line-height: 1.6;
+}
+
+.document-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #352b40;
+}
+
+.document-item span {
+    color: #c59af5;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.fee-box {
+    margin-top: 25px;
+    padding: 22px;
+    background: linear-gradient(135deg, #39224e, #21162e);
+    border: 1px solid #654587;
+    border-radius: 16px;
+}
+
+.fee-box h2 {
+    color: #c38af8;
+    font-size: 32px;
+    margin: 0;
+}
+
+.update-card {
+    margin-bottom: 30px;
+}
+
+.update-card > p {
+    color: #b8a5c9;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    color: #ded0ed;
+    font-size: 14px;
+}
+
+.form-group select,
+.form-group input,
+.form-group textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 15px;
+    background: #100c17;
+    border: 1px solid #483653;
+    border-radius: 10px;
+    color: #f5edff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    color-scheme: dark;
+}
+
+.form-group select:focus,
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #a45df5;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.save-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(135deg, #7733dd, #9a36ed);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 28px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.save-btn:hover {
+    filter: brightness(1.15);
+}
+
+.success-message {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #16382b;
+    border: 1px solid #327c5d;
+    border-radius: 12px;
+    color: #8ce3b5;
+}
+
+.error-message {
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    background: #391b26;
+    border: 1px solid #874054;
+    border-radius: 12px;
+    color: #ff9eb2;
+}
+
+@media (max-width: 1000px) {
+    .manage-grid,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .manage-card {
+        padding: 20px;
+    }
+}

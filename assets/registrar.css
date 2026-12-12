@@ -1,0 +1,406 @@
+.registrar-stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.registrar-hero {
+    min-height: 280px;
+}
+
+.table-description {
+    color: #a99bb9;
+    margin: 12px 0 25px;
+    font-size: 14px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.registrar-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.registrar-table th {
+    background: #2b2039;
+    color: #cdb9e6;
+    padding: 16px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.registrar-table td {
+    padding: 20px 16px;
+    border-bottom: 1px solid #382c45;
+    color: #eee5f7;
+    font-size: 14px;
+}
+
+.registrar-table tbody tr:hover {
+    background: rgba(168, 85, 247, 0.06);
+}
+
+.request-status {
+    display: inline-block;
+    padding: 7px 14px;
+    border-radius: 20px;
+    background: rgba(168, 85, 247, 0.15);
+    color: #d8b4fe;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.logout-btn {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.primary-btn {
+    text-decoration: none;
+}
+
+@media (max-width: 1100px) {
+
+    .registrar-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .registrar-stats {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+.registrar-table .manage-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    background: linear-gradient(135deg, #7c3aed, #9333ea);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.registrar-table .manage-btn:hover {
+    background: #a855f7;
+    color: #ffffff;
+    transform: translateY(-2px);
+}
+
+
+/* ==================================
+   ADVANCED REGISTRAR DASHBOARD
+================================== */
+
+.registrar-extra-stats {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin: 24px 0 35px;
+}
+
+.analytics-card {
+    background: #1c1527;
+    border: 1px solid #382b49;
+    border-radius: 18px;
+    padding: 24px;
+    min-width: 0;
+    color: #f5edff;
+}
+
+.metric-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.metric-icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+}
+
+.metric-icon svg {
+    width: 28px;
+    height: 28px;
+}
+
+.green-icon {
+    color: #4ade80;
+    background: rgba(74, 222, 128, 0.10);
+}
+
+.purple-icon {
+    color: #c084fc;
+    background: rgba(168, 85, 247, 0.12);
+}
+
+.metric-card p {
+    color: #b4a5c6;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.metric-card h2 {
+    color: #f5edff;
+    font-size: 28px;
+    margin-bottom: 5px;
+    overflow-wrap: anywhere;
+}
+
+.metric-card small {
+    color: #9384a6;
+    font-size: 11px;
+}
+
+
+/* ANALYTICS GRID */
+
+.registrar-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-bottom: 25px;
+}
+
+.analytics-wide {
+    grid-column: 1 / -1;
+}
+
+.analytics-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.analytics-heading h3 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #f5edff;
+    margin-bottom: 8px;
+}
+
+.analytics-heading p {
+    color: #a99bb9;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.analytics-heading > svg {
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    color: #c084fc;
+}
+
+.chart-container {
+    position: relative;
+    width: 100%;
+    height: 270px;
+}
+
+.trend-chart {
+    height: 300px;
+}
+
+.chart-empty {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #a99bb9;
+    font-size: 14px;
+}
+
+
+/* UPCOMING CLAIMING SCHEDULES */
+
+.schedule-section {
+    margin-bottom: 25px;
+}
+
+.schedule-item {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 18px 0;
+    border-bottom: 1px solid #382b49;
+}
+
+.schedule-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.schedule-date {
+    width: 55px;
+    height: 60px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.18);
+    border-radius: 12px;
+}
+
+.schedule-date strong {
+    color: #d8b4fe;
+    font-size: 23px;
+}
+
+.schedule-date span {
+    color: #a99bb9;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.schedule-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.schedule-info h4 {
+    font-size: 14px;
+    color: #f5edff;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.schedule-info p {
+    color: #a99bb9;
+    font-size: 12px;
+}
+
+.schedule-time {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #c084fc;
+    font-size: 12px;
+}
+
+.schedule-time svg {
+    width: 15px;
+    height: 15px;
+}
+
+.schedule-manage {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    background: rgba(168, 85, 247, 0.12);
+    color: #d8b4fe;
+    border-radius: 8px;
+    font-size: 12px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.schedule-manage:hover {
+    background: #9333ea;
+    color: white;
+}
+
+.schedule-manage svg {
+    width: 14px;
+    height: 14px;
+}
+
+
+/* EMPTY STATE */
+
+.analytics-empty {
+    padding: 35px 15px;
+    text-align: center;
+}
+
+.analytics-empty svg {
+    width: 40px;
+    height: 40px;
+    color: #a855f7;
+    margin-bottom: 15px;
+}
+
+.analytics-empty h4 {
+    color: #e9d5ff;
+    margin-bottom: 10px;
+}
+
+.analytics-empty p {
+    color: #a99bb9;
+    font-size: 13px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .registrar-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-wide {
+        grid-column: auto;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .registrar-extra-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .analytics-card {
+        padding: 18px;
+    }
+
+    .schedule-item {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .schedule-time {
+        margin-left: 0;
+    }
+
+    .schedule-manage {
+        margin-left: auto;
+    }
+
+    .chart-container {
+        height: 250px;
+    }
+
+    .metric-card h2 {
+        font-size: 24px;
+    }
+
+}
