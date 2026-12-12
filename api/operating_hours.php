@@ -1,5 +1,4 @@
-
-<?php
+<?php   
 
 function isRequestServiceOpen(
     ?DateTimeImmutable $now = null
@@ -18,3 +17,5 @@ function isRequestServiceOpen(
         && $time >= '08:00:00'
         && $time < '20:00:00';
 }
+
+?>
